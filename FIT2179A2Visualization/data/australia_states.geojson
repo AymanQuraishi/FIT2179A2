@@ -1,0 +1,334 @@
+{
+  "type": "FeatureCollection",
+  "name": "australia_states_simplified",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "WA",
+        "name": "Western Australia",
+        "renewable": 19.5,
+        "fossil": 80.5
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              112.9,
+              -35.1
+            ],
+            [
+              114.0,
+              -32.5
+            ],
+            [
+              114.7,
+              -29.0
+            ],
+            [
+              113.9,
+              -25.8
+            ],
+            [
+              114.2,
+              -22.0
+            ],
+            [
+              116.0,
+              -19.2
+            ],
+            [
+              118.6,
+              -17.4
+            ],
+            [
+              122.0,
+              -15.7
+            ],
+            [
+              126.0,
+              -14.6
+            ],
+            [
+              129.0,
+              -14.6
+            ],
+            [
+              129.0,
+              -35.1
+            ],
+            [
+              123.0,
+              -34.7
+            ],
+            [
+              117.5,
+              -35.0
+            ],
+            [
+              112.9,
+              -35.1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "NT",
+        "name": "Northern Territory",
+        "renewable": 7.5,
+        "fossil": 92.5
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              129.0,
+              -26.0
+            ],
+            [
+              129.0,
+              -13.8
+            ],
+            [
+              132.0,
+              -11.2
+            ],
+            [
+              138.0,
+              -11.0
+            ],
+            [
+              138.0,
+              -26.0
+            ],
+            [
+              129.0,
+              -26.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "SA",
+        "name": "South Australia",
+        "renewable": 74.3,
+        "fossil": 25.8
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              129.0,
+              -38.5
+            ],
+            [
+              129.0,
+              -26.0
+            ],
+            [
+              141.0,
+              -26.0
+            ],
+            [
+              141.0,
+              -38.5
+            ],
+            [
+              129.0,
+              -38.5
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "QLD",
+        "name": "Queensland",
+        "renewable": 28.6,
+        "fossil": 71.3
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              138.0,
+              -29.0
+            ],
+            [
+              138.0,
+              -11.0
+            ],
+            [
+              141.0,
+              -11.0
+            ],
+            [
+              144.5,
+              -11.4
+            ],
+            [
+              147.6,
+              -13.6
+            ],
+            [
+              151.0,
+              -17.0
+            ],
+            [
+              153.1,
+              -21.0
+            ],
+            [
+              153.8,
+              -24.5
+            ],
+            [
+              153.6,
+              -29.0
+            ],
+            [
+              138.0,
+              -29.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "NSW+ACT",
+        "name": "New South Wales + ACT",
+        "renewable": 36.8,
+        "fossil": 63.2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              141.0,
+              -37.7
+            ],
+            [
+              141.0,
+              -29.0
+            ],
+            [
+              153.6,
+              -29.0
+            ],
+            [
+              153.6,
+              -34.0
+            ],
+            [
+              150.0,
+              -37.7
+            ],
+            [
+              141.0,
+              -37.7
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "VIC",
+        "name": "Victoria",
+        "renewable": 40.5,
+        "fossil": 59.5
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              141.0,
+              -39.3
+            ],
+            [
+              141.0,
+              -37.7
+            ],
+            [
+              143.5,
+              -36.0
+            ],
+            [
+              146.6,
+              -36.0
+            ],
+            [
+              149.8,
+              -37.7
+            ],
+            [
+              146.0,
+              -39.2
+            ],
+            [
+              141.0,
+              -39.3
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "TAS",
+        "name": "Tasmania",
+        "renewable": 94.7,
+        "fossil": 5.3
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              144.2,
+              -43.9
+            ],
+            [
+              144.6,
+              -41.7
+            ],
+            [
+              146.2,
+              -40.7
+            ],
+            [
+              149.1,
+              -41.2
+            ],
+            [
+              148.4,
+              -43.8
+            ],
+            [
+              144.2,
+              -43.9
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

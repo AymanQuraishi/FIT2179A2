@@ -1,0 +1,130 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": "container",
+  "height": 180,
+  "background": "transparent",
+  "config": {
+    "background": "transparent",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelColor": "#374151",
+      "titleColor": "#111827",
+      "gridColor": "#dde7f0",
+      "domainColor": "#cbd5e1",
+      "tickColor": "#cbd5e1",
+      "labelFontSize": 9,
+      "titleFontSize": 9
+    },
+    "legend": {
+      "labelColor": "#374151",
+      "titleColor": "#111827",
+      "orient": "bottom",
+      "labelFontSize": 10,
+      "titleFontSize": 10
+    },
+    "title": {
+      "color": "#111827",
+      "subtitleColor": "#64748b",
+      "fontSize": 12,
+      "fontWeight": 700,
+      "anchor": "middle",
+      "subtitleFontSize": 10,
+      "limit": 240,
+      "subtitleLimit": 240
+    }
+  },
+  "title": {
+    "text": "Progress to 2030 target",
+    "subtitle": "Current share compared with 82% target."
+  },
+  "data": {
+    "values": [
+      {
+        "metric": "2024 renewable share",
+        "value": 36.1,
+        "type": "Current"
+      },
+      {
+        "metric": "2030 target",
+        "value": 82,
+        "type": "Target"
+      }
+    ]
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "height": 28,
+        "cornerRadiusEnd": 7
+      },
+      "encoding": {
+        "x": {
+          "field": "value",
+          "type": "quantitative",
+          "title": "Renewable share (%)",
+          "scale": {
+            "domain": [
+              0,
+              100
+            ]
+          }
+        },
+        "y": {
+          "field": "metric",
+          "type": "nominal",
+          "title": null
+        },
+        "color": {
+          "field": "type",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "Current",
+              "Target"
+            ],
+            "range": [
+              "#14b8a6",
+              "#facc15"
+            ]
+          },
+          "legend": null
+        },
+        "tooltip": [
+          {
+            "field": "metric"
+          },
+          {
+            "field": "value",
+            "title": "Percent"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 8,
+        "fontWeight": "bold",
+        "color": "#111827"
+      },
+      "encoding": {
+        "x": {
+          "field": "value",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "metric",
+          "type": "nominal"
+        },
+        "text": {
+          "field": "value",
+          "format": ".1f"
+        }
+      }
+    }
+  ]
+}

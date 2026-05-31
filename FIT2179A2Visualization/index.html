@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Australia’s Electricity Transition</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+</head>
+<body>
+  <main class="page">
+
+    <header class="hero">
+      <h1>Australia’s Electricity Transition</h1>
+      <div class="hero-sub">Cleaner Power, Uneven Progress</div>
+      <p class="intro">
+        Australia’s electricity transition is moving in the right direction, but it is not happening evenly.
+        Some states already rely heavily on renewable electricity, while others still depend mainly on fossil fuels.
+        This visualisation tells the story through <strong>place</strong>, <strong>generation mix</strong>,
+        <strong>technology momentum</strong>, and <strong>price pressure</strong>. The goal is to show not only
+        how much progress has been made, but also where the transition is still uneven.
+      </p>
+    </header>
+
+    <section class="section-card">
+      <h2 class="section-title">Locations</h2>
+
+      <div class="map-wrap"><div id="map" class="vis map"></div></div>
+
+      <div class="map-text-grid">
+        <p>
+          The first view makes the geographic imbalance clear. Tasmania and South Australia stand out because their electricity systems
+          already lean strongly toward renewables. Western Australia and the Northern Territory sit much lower, showing that Australia’s
+          transition cannot be understood through one national average alone.
+        </p>
+        <p>
+          ACT is grouped with New South Wales because the source fuel-mix table does not report ACT separately. This keeps the map aligned
+          with the official data rather than inventing a separate ACT value. The main point is that the transition is regional: different
+          parts of Australia are moving at very different speeds.
+        </p>
+      </div>
+
+      <div class="location-extra">
+        <div class="viz-item">
+          <div id="tile_map" class="vis small"></div>
+          <p class="chart-story">
+            This view removes the visual effect of land size. Western Australia no longer dominates simply because it is physically large,
+            and smaller regions become easier to compare. It supports the same message as the map: renewable progress is uneven across the country.
+          </p>
+        </div>
+        <div class="viz-item">
+          <div id="scatter" class="vis small"></div>
+          <p class="chart-story">
+            Renewable share and fossil reliance are two sides of the same story. Regions with high renewable shares have lower fossil dependence,
+            while fossil-heavy regions remain further from a cleaner electricity system. This helps connect the geography to the actual energy mix.
+          </p>
+        </div>
+      </div>
+
+      <p class="story-note">
+        Together, the location views show that Australia is not transitioning as one uniform grid. The national result depends on how quickly
+        each state and territory shifts, especially those still relying heavily on fossil generation.
+      </p>
+    </section>
+
+    <section class="section-card">
+      <h2 class="section-title">Generation Mix</h2>
+
+      <div class="chart-grid three">
+        <div class="viz-item">
+          <div id="donut" class="vis"></div>
+          <p class="chart-story">
+            The national mix still has a strong fossil footprint. Coal remains the largest single source of electricity generation,
+            while natural gas and oil add to the fossil share. At the same time, renewables are no longer marginal:
+            hydro and other renewables now form a substantial part of the mix.
+          </p>
+        </div>
+        <div class="viz-item">
+          <div id="split" class="vis"></div>
+          <p class="chart-story">
+            This simplified split gives the main takeaway quickly. Renewables now make up a meaningful part of Australia’s electricity mix,
+            showing that the transition is clearly underway. However, fossil fuels still provide the larger share overall, so the grid is not
+            yet close to being mainly renewable.
+          </p>
+        </div>
+        <div class="viz-item">
+          <div id="waffle" class="vis"></div>
+          <p class="chart-story">
+            Showing the mix as 100 squares makes the balance easier to feel. Renewable squares are clearly visible, but fossil generation still
+            occupies most of the space. This makes the scale of the remaining transition more tangible than percentages alone.
+          </p>
+        </div>
+      </div>
+
+      <p class="story-note">
+        These three views work together: one shows the detailed fuel mix, one simplifies it into renewable versus fossil, and one makes the proportions
+        more visual. The overall message is that progress is real, but the fossil share is still large.
+      </p>
+    </section>
+
+    <section class="section-card">
+      <h2 class="section-title">Technology & Target Pressure</h2>
+
+      <div class="chart-grid two">
+        <div class="viz-item">
+          <div id="target" class="vis"></div>
+          <p class="chart-story">
+            Australia has made visible progress, but the 2030 target shows how much work is still ahead. Placing the current renewable share
+            beside the 82% target gives the present figure context: the direction is promising, but the gap remains substantial.
+          </p>
+        </div>
+        <div class="viz-item">
+          <div id="renew_rank" class="vis"></div>
+          <p class="chart-story">
+            The renewable side of the grid is not a single technology. The largest contribution comes from non-hydro renewables such as solar and wind,
+            while hydro still plays an important supporting role. This shows that the transition depends on several technologies working together.
+          </p>
+        </div>
+        <div class="viz-item">
+          <div id="slope" class="vis"></div>
+          <p class="chart-story">
+            The one-year comparison keeps the story realistic. Renewables increased slightly from 2023 to 2024, while fossil generation decreased.
+            The movement is positive, but gradual, which matters when comparing current progress with the 2030 target.
+          </p>
+        </div>
+        <div class="viz-item">
+          <div id="area" class="vis"></div>
+          <p class="chart-story">
+            The fuel-mix direction also shows gradual change rather than a sudden switch. Coal remains important, but the renewable share is growing.
+            This helps frame the transition as a long-term system change instead of a single-year shift.
+          </p>
+        </div>
+      </div>
+
+      <p class="story-note">
+        The technology section adds momentum to the story. Australia is moving toward cleaner electricity, but the pace of change still needs to accelerate
+        if the 2030 target is to be reached.
+      </p>
+    </section>
+
+    <section class="section-card">
+      <h2 class="section-title">Prices & Public Pressure</h2>
+
+      <div class="chart-grid two">
+        <div class="viz-item">
+          <div id="dmo_bar" class="vis"></div>
+          <p class="chart-story">
+            Electricity is not only an environmental story; it is also a household and business cost story. The AER Default Market Offer data shows
+            that most covered regions are expected to see lower default prices in 2026–27, while South Australia shows a small increase.
+          </p>
+        </div>
+        <div class="viz-item">
+          <div id="lollipop" class="vis"></div>
+          <p class="chart-story">
+            Expressing the change in dollars makes the price impact easier to understand. A percentage change can feel abstract, but an annual bill
+            movement is more relatable. The labels show the approximate yearly change directly, with negative values indicating bill reductions.
+          </p>
+        </div>
+        <div class="viz-item">
+          <div id="grouped" class="vis"></div>
+          <p class="chart-story">
+            The price story also changes depending on the customer. Households and small businesses do not always experience the same movement,
+            so comparing them side by side shows that energy affordability is not felt equally across customer groups.
+          </p>
+        </div>
+        <div class="viz-item">
+          <div id="heatmap" class="vis"></div>
+          <p class="chart-story">
+            Tariff type adds another layer. The colours are intentionally simple: blue means prices fall, grey means little change,
+            and pink marks a small increase. This makes it easier to see that location and tariff structure both shape the final price outcome.
+          </p>
+        </div>
+      </div>
+
+      <p class="story-note">
+        The price section brings the transition back to everyday experience. Cleaner generation and cheaper bills are connected, but they do not move
+        perfectly together. A region can receive bill relief while the grid still has a long way to transition.
+      </p>
+    </section>
+
+    <section class="section-card sources">
+      <h2 class="section-title">Sources & Notes</h2>
+      <ul>
+        <li>DCCEEW / energy.gov.au — Australian Energy Statistics Table O and 2024 electricity generation fuel-mix data.</li>
+        <li>Australian Energy Regulator — Final Default Market Offer 2026–27 price changes.</li>
+        <li>DCCEEW — national renewable electricity target context.</li>
+      </ul>
+      <div class="caption">
+        All visualisations are made with Vega-Lite. The map uses a saved GeoJSON file:
+        <code>data/australia_states.geojson</code>, rendered with the Vega-Lite <code>geoshape</code> mark.
+        <div class="caption source-note">
+  <p>
+    <strong>Authorship:</strong><br>
+    Created by Mohammed Ayman Uddin Quraishi.<br>
+    Data Visualisation II, 2026.
+  </p>
+
+  <p>
+    <strong>Background asset:</strong><br>
+    <code>assets/electric-pattern.svg</code>, a custom SVG pattern created for this project.
+  </p>
+    </section>
+
+  </main>
+  <script src="js/embed.js"></script>
+</body>
+</html>

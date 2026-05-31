@@ -1,0 +1,101 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": "container",
+  "height": 220,
+  "background": "transparent",
+  "config": {
+    "background": "transparent",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelColor": "#374151",
+      "titleColor": "#111827",
+      "gridColor": "#dde7f0",
+      "domainColor": "#cbd5e1",
+      "tickColor": "#cbd5e1",
+      "labelFontSize": 9,
+      "titleFontSize": 9
+    },
+    "legend": {
+      "labelColor": "#374151",
+      "titleColor": "#111827",
+      "orient": "bottom",
+      "labelFontSize": 10,
+      "titleFontSize": 10
+    },
+    "title": {
+      "color": "#111827",
+      "subtitleColor": "#64748b",
+      "fontSize": 12,
+      "fontWeight": 700,
+      "anchor": "middle",
+      "subtitleFontSize": 10,
+      "limit": 240,
+      "subtitleLimit": 240
+    }
+  },
+  "title": {
+    "text": "Renewable components",
+    "subtitle": "Hydro and other renewables."
+  },
+  "data": {
+    "values": [
+      {
+        "fuel": "Other renewables",
+        "share": 31.1
+      },
+      {
+        "fuel": "Hydro",
+        "share": 5.0
+      }
+    ]
+  },
+  "mark": {
+    "type": "bar",
+    "cornerRadiusEnd": 6
+  },
+  "encoding": {
+    "x": {
+      "field": "share",
+      "type": "quantitative",
+      "title": "Share of total generation (%)",
+      "scale": {
+        "domain": [
+          0,
+          35
+        ]
+      }
+    },
+    "y": {
+      "field": "fuel",
+      "type": "nominal",
+      "sort": "-x",
+      "title": null
+    },
+    "color": {
+      "field": "fuel",
+      "type": "nominal",
+      "scale": {
+        "domain": [
+          "Other renewables",
+          "Hydro"
+        ],
+        "range": [
+          "#14b8a6",
+          "#2563eb"
+        ]
+      },
+      "legend": null
+    },
+    "tooltip": [
+      {
+        "field": "fuel"
+      },
+      {
+        "field": "share",
+        "title": "Share (%)"
+      }
+    ]
+  }
+}

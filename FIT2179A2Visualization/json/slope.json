@@ -1,0 +1,130 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": "container",
+  "height": 220,
+  "background": "transparent",
+  "config": {
+    "background": "transparent",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelColor": "#374151",
+      "titleColor": "#111827",
+      "gridColor": "#dde7f0",
+      "domainColor": "#cbd5e1",
+      "tickColor": "#cbd5e1",
+      "labelFontSize": 9,
+      "titleFontSize": 9
+    },
+    "legend": {
+      "labelColor": "#374151",
+      "titleColor": "#111827",
+      "orient": "bottom",
+      "labelFontSize": 10,
+      "titleFontSize": 10
+    },
+    "title": {
+      "color": "#111827",
+      "subtitleColor": "#64748b",
+      "fontSize": 12,
+      "fontWeight": 700,
+      "anchor": "middle",
+      "subtitleFontSize": 10,
+      "limit": 240,
+      "subtitleLimit": 240
+    }
+  },
+  "title": {
+    "text": "One-year movement",
+    "subtitle": "Change from 2023 to 2024."
+  },
+  "data": {
+    "values": [
+      {
+        "category": "Renewables",
+        "year": "2023",
+        "share": 35.1
+      },
+      {
+        "category": "Renewables",
+        "year": "2024",
+        "share": 36.1
+      },
+      {
+        "category": "Fossil fuels",
+        "year": "2023",
+        "share": 64.9
+      },
+      {
+        "category": "Fossil fuels",
+        "year": "2024",
+        "share": 63.9
+      },
+      {
+        "category": "Coal",
+        "year": "2023",
+        "share": 46.0
+      },
+      {
+        "category": "Coal",
+        "year": "2024",
+        "share": 45.0
+      }
+    ]
+  },
+  "mark": {
+    "type": "line",
+    "point": {
+      "filled": true,
+      "size": 75
+    },
+    "strokeWidth": 3
+  },
+  "encoding": {
+    "x": {
+      "field": "year",
+      "type": "ordinal",
+      "title": null
+    },
+    "y": {
+      "field": "share",
+      "type": "quantitative",
+      "title": "Share (%)",
+      "scale": {
+        "domain": [
+          30,
+          70
+        ]
+      }
+    },
+    "color": {
+      "field": "category",
+      "type": "nominal",
+      "scale": {
+        "domain": [
+          "Renewables",
+          "Fossil fuels",
+          "Coal"
+        ],
+        "range": [
+          "#14b8a6",
+          "#f97316",
+          "#64748b"
+        ]
+      }
+    },
+    "tooltip": [
+      {
+        "field": "category"
+      },
+      {
+        "field": "year"
+      },
+      {
+        "field": "share",
+        "title": "Share (%)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": "container",
+  "height": 230,
+  "background": "transparent",
+  "config": {
+    "background": "transparent",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelColor": "#374151",
+      "titleColor": "#111827",
+      "gridColor": "#dde7f0",
+      "domainColor": "#cbd5e1",
+      "tickColor": "#cbd5e1",
+      "labelFontSize": 9,
+      "titleFontSize": 9
+    },
+    "legend": {
+      "labelColor": "#374151",
+      "titleColor": "#111827",
+      "orient": "bottom",
+      "labelFontSize": 10,
+      "titleFontSize": 10
+    },
+    "title": {
+      "color": "#111827",
+      "subtitleColor": "#64748b",
+      "fontSize": 12,
+      "fontWeight": 700,
+      "anchor": "middle",
+      "subtitleFontSize": 10,
+      "limit": 240,
+      "subtitleLimit": 240
+    }
+  },
+  "title": {
+    "text": "Tariff type matters",
+    "subtitle": "Blue = decrease, grey = flat, pink = increase."
+  },
+  "data": {
+    "values": [
+      {
+        "region": "NSW midpoint",
+        "tariff": "Residential flat",
+        "pct": -4.2,
+        "status": "Price decrease"
+      },
+      {
+        "region": "NSW midpoint",
+        "tariff": "Residential TOU",
+        "pct": -5.7,
+        "status": "Price decrease"
+      },
+      {
+        "region": "NSW midpoint",
+        "tariff": "Small business flat",
+        "pct": -10.2,
+        "status": "Price decrease"
+      },
+      {
+        "region": "NSW midpoint",
+        "tariff": "Small business TOU",
+        "pct": -15.2,
+        "status": "Price decrease"
+      },
+      {
+        "region": "SEQ",
+        "tariff": "Residential flat",
+        "pct": -7.2,
+        "status": "Price decrease"
+      },
+      {
+        "region": "SEQ",
+        "tariff": "Residential TOU",
+        "pct": -10.7,
+        "status": "Price decrease"
+      },
+      {
+        "region": "SEQ",
+        "tariff": "Small business flat",
+        "pct": -10.4,
+        "status": "Price decrease"
+      },
+      {
+        "region": "SEQ",
+        "tariff": "Small business TOU",
+        "pct": -14.0,
+        "status": "Price decrease"
+      },
+      {
+        "region": "SA",
+        "tariff": "Residential flat",
+        "pct": 1.4,
+        "status": "Price increase"
+      },
+      {
+        "region": "SA",
+        "tariff": "Residential TOU",
+        "pct": -1.1,
+        "status": "Little change"
+      },
+      {
+        "region": "SA",
+        "tariff": "Small business flat",
+        "pct": -6.8,
+        "status": "Price decrease"
+      },
+      {
+        "region": "SA",
+        "tariff": "Small business TOU",
+        "pct": -12.1,
+        "status": "Price decrease"
+      }
+    ]
+  },
+  "mark": {
+    "type": "rect",
+    "cornerRadius": 5,
+    "stroke": "white",
+    "strokeWidth": 1
+  },
+  "encoding": {
+    "x": {
+      "field": "region",
+      "type": "nominal",
+      "title": null
+    },
+    "y": {
+      "field": "tariff",
+      "type": "nominal",
+      "title": null
+    },
+    "color": {
+      "field": "status",
+      "type": "nominal",
+      "title": "Price movement",
+      "scale": {
+        "domain": [
+          "Price decrease",
+          "Little change",
+          "Price increase"
+        ],
+        "range": [
+          "#7cc7f2",
+          "#e5e7eb",
+          "#f472b6"
+        ]
+      },
+      "legend": {
+        "orient": "bottom"
+      }
+    },
+    "tooltip": [
+      {
+        "field": "region",
+        "title": "Region"
+      },
+      {
+        "field": "tariff",
+        "title": "Tariff type"
+      },
+      {
+        "field": "pct",
+        "title": "Price change (%)",
+        "format": ".1f"
+      },
+      {
+        "field": "status",
+        "title": "Movement"
+      }
+    ]
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": "container",
+  "height": 230,
+  "background": "transparent",
+  "config": {
+    "background": "transparent",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelColor": "#374151",
+      "titleColor": "#111827",
+      "gridColor": "#dde7f0",
+      "domainColor": "#cbd5e1",
+      "tickColor": "#cbd5e1",
+      "labelFontSize": 9,
+      "titleFontSize": 9
+    },
+    "legend": {
+      "labelColor": "#374151",
+      "titleColor": "#111827",
+      "orient": "bottom",
+      "labelFontSize": 10,
+      "titleFontSize": 10
+    },
+    "title": {
+      "color": "#111827",
+      "subtitleColor": "#64748b",
+      "fontSize": 12,
+      "fontWeight": 700,
+      "anchor": "middle",
+      "subtitleFontSize": 10,
+      "limit": 240,
+      "subtitleLimit": 240
+    }
+  },
+  "title": {
+    "text": "Generation mix, 2024",
+    "subtitle": "Fuel share of national electricity generation."
+  },
+  "data": {
+    "values": [
+      {
+        "fuel": "Coal",
+        "group": "Fossil",
+        "share": 45.0
+      },
+      {
+        "fuel": "Natural gas",
+        "group": "Fossil",
+        "share": 17.2
+      },
+      {
+        "fuel": "Oil",
+        "group": "Fossil",
+        "share": 1.7
+      },
+      {
+        "fuel": "Hydro",
+        "group": "Renewable",
+        "share": 5.0
+      },
+      {
+        "fuel": "Other renewables",
+        "group": "Renewable",
+        "share": 31.1
+      }
+    ]
+  },
+  "mark": {
+    "type": "arc",
+    "innerRadius": 55,
+    "outerRadius": 90,
+    "stroke": "white",
+    "strokeWidth": 2
+  },
+  "encoding": {
+    "theta": {
+      "field": "share",
+      "type": "quantitative"
+    },
+    "color": {
+      "field": "fuel",
+      "type": "nominal",
+      "scale": {
+        "domain": [
+          "Coal",
+          "Natural gas",
+          "Oil",
+          "Hydro",
+          "Other renewables"
+        ],
+        "range": [
+          "#64748b",
+          "#a7b2bf",
+          "#cbd5e1",
+          "#2563eb",
+          "#14b8a6"
+        ]
+      }
+    },
+    "tooltip": [
+      {
+        "field": "fuel"
+      },
+      {
+        "field": "share",
+        "title": "Share (%)"
+      }
+    ]
+  }
+}

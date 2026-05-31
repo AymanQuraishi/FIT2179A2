@@ -1,0 +1,175 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": "container",
+  "height": 215,
+  "background": "transparent",
+  "config": {
+    "background": "transparent",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelColor": "#374151",
+      "titleColor": "#111827",
+      "gridColor": "#dde7f0",
+      "domainColor": "#cbd5e1",
+      "tickColor": "#cbd5e1",
+      "labelFontSize": 9,
+      "titleFontSize": 9
+    },
+    "legend": {
+      "labelColor": "#374151",
+      "titleColor": "#111827",
+      "orient": "bottom",
+      "labelFontSize": 10,
+      "titleFontSize": 10
+    },
+    "title": {
+      "color": "#111827",
+      "subtitleColor": "#64748b",
+      "fontSize": 12,
+      "fontWeight": 700,
+      "anchor": "middle",
+      "subtitleFontSize": 10,
+      "limit": 240,
+      "subtitleLimit": 240
+    }
+  },
+  "title": {
+    "text": "Annual bill impact",
+    "subtitle": "Negative values mean lower bills."
+  },
+  "data": {
+    "values": [
+      {
+        "region": "NSW midpoint",
+        "pct": -4.2,
+        "dollar": -101.5
+      },
+      {
+        "region": "South East QLD",
+        "pct": -7.2,
+        "dollar": -155
+      },
+      {
+        "region": "South Australia",
+        "pct": 1.4,
+        "dollar": 33
+      }
+    ]
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "rule",
+        "strokeWidth": 3
+      },
+      "encoding": {
+        "x": {
+          "datum": 0,
+          "type": "quantitative"
+        },
+        "x2": {
+          "field": "dollar",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "region",
+          "type": "nominal",
+          "sort": {
+            "field": "dollar",
+            "order": "ascending"
+          },
+          "title": null
+        },
+        "color": {
+          "condition": {
+            "test": "datum.dollar < 0",
+            "value": "#38bdf8"
+          },
+          "value": "#f59e0b"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 125
+      },
+      "encoding": {
+        "x": {
+          "field": "dollar",
+          "type": "quantitative",
+          "title": "AUD/year",
+          "scale": {
+            "domain": [
+              -170,
+              45
+            ]
+          }
+        },
+        "y": {
+          "field": "region",
+          "type": "nominal",
+          "title": null,
+          "sort": {
+            "field": "dollar",
+            "order": "ascending"
+          }
+        },
+        "color": {
+          "condition": {
+            "test": "datum.dollar < 0",
+            "value": "#38bdf8"
+          },
+          "value": "#f59e0b"
+        },
+        "tooltip": [
+          {
+            "field": "region",
+            "title": "Region"
+          },
+          {
+            "field": "dollar",
+            "title": "Annual $ change",
+            "format": ".1f"
+          },
+          {
+            "field": "pct",
+            "title": "Price change (%)",
+            "format": ".1f"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "fontSize": 10,
+        "fontWeight": "bold",
+        "dx": 8,
+        "align": "left",
+        "color": "#111827"
+      },
+      "encoding": {
+        "x": {
+          "field": "dollar",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "region",
+          "type": "nominal",
+          "sort": {
+            "field": "dollar",
+            "order": "ascending"
+          }
+        },
+        "text": {
+          "field": "dollar",
+          "format": "+.0f"
+        }
+      }
+    }
+  ]
+}

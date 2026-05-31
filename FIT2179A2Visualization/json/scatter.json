@@ -1,0 +1,161 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": "container",
+  "height": 230,
+  "background": "transparent",
+  "config": {
+    "background": "transparent",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelColor": "#374151",
+      "titleColor": "#111827",
+      "gridColor": "#dde7f0",
+      "domainColor": "#cbd5e1",
+      "tickColor": "#cbd5e1",
+      "labelFontSize": 9,
+      "titleFontSize": 9
+    },
+    "legend": {
+      "labelColor": "#374151",
+      "titleColor": "#111827",
+      "orient": "bottom",
+      "labelFontSize": 10,
+      "titleFontSize": 10
+    },
+    "title": {
+      "color": "#111827",
+      "subtitleColor": "#64748b",
+      "fontSize": 12,
+      "fontWeight": 700,
+      "anchor": "middle",
+      "subtitleFontSize": 10,
+      "limit": 240,
+      "subtitleLimit": 240
+    }
+  },
+  "title": {
+    "text": "Renewable share vs fossil reliance",
+    "subtitle": "Each point is a state/territory grouping."
+  },
+  "data": {
+    "values": [
+      {
+        "state": "WA",
+        "name": "Western Australia",
+        "renewable": 19.5,
+        "fossil": 80.6,
+        "x": 0,
+        "y": 2
+      },
+      {
+        "state": "NT",
+        "name": "Northern Territory",
+        "renewable": 7.5,
+        "fossil": 92.5,
+        "x": 1,
+        "y": 1
+      },
+      {
+        "state": "QLD",
+        "name": "Queensland",
+        "renewable": 28.6,
+        "fossil": 71.3,
+        "x": 2,
+        "y": 1
+      },
+      {
+        "state": "SA",
+        "name": "South Australia",
+        "renewable": 74.3,
+        "fossil": 25.8,
+        "x": 1,
+        "y": 2
+      },
+      {
+        "state": "NSW+ACT",
+        "name": "New South Wales + ACT",
+        "renewable": 36.8,
+        "fossil": 63.2,
+        "x": 2,
+        "y": 2
+      },
+      {
+        "state": "VIC",
+        "name": "Victoria",
+        "renewable": 40.5,
+        "fossil": 59.5,
+        "x": 2,
+        "y": 3
+      },
+      {
+        "state": "TAS",
+        "name": "Tasmania",
+        "renewable": 94.7,
+        "fossil": 5.3,
+        "x": 2,
+        "y": 4
+      }
+    ]
+  },
+  "mark": {
+    "type": "circle",
+    "opacity": 0.88,
+    "stroke": "white",
+    "strokeWidth": 1.5,
+    "size": 170
+  },
+  "encoding": {
+    "x": {
+      "field": "fossil",
+      "type": "quantitative",
+      "title": "Fossil share (%)",
+      "scale": {
+        "domain": [
+          0,
+          100
+        ]
+      }
+    },
+    "y": {
+      "field": "renewable",
+      "type": "quantitative",
+      "title": "Renewable share (%)",
+      "scale": {
+        "domain": [
+          0,
+          100
+        ]
+      }
+    },
+    "color": {
+      "field": "renewable",
+      "type": "quantitative",
+      "scale": {
+        "domain": [
+          0,
+          100
+        ],
+        "range": [
+          "#60a5fa",
+          "#99f6e4"
+        ]
+      },
+      "legend": null
+    },
+    "tooltip": [
+      {
+        "field": "name"
+      },
+      {
+        "field": "fossil",
+        "title": "Fossil share (%)"
+      },
+      {
+        "field": "renewable",
+        "title": "Renewable share (%)"
+      }
+    ]
+  }
+}
